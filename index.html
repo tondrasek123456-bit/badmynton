@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Moderní statický web připravený k publikování zdarma a snadným pravidelným aktualizacím."
+  />
+  <title>MůjWeb — Moderní statický web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-name">MůjWeb</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Hlavní navigace">
+        <a href="#novinky">Novinky</a>
+        <a href="#projekty">Ukázky</a>
+        <a href="#jak-to-funguje">Jak to funguje</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Přepnout světlý a tmavý režim"
+          title="Přepnout vzhled"
+        >
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Otevřít menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobile-nav" hidden aria-label="Mobilní navigace">
+      <a href="#novinky">Novinky</a>
+      <a href="#projekty">Ukázky</a>
+      <a href="#jak-to-funguje">Jak to funguje</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero sekce -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="status-pill" id="status-badge">Online · Připraveno k úpravám</div>
+        <h1 id="hero-title">Moderní web, který aktualizuješ za pár sekund.</h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          Ukázkový statický web připravený k publikování zdarma.
+        </p>
+        <div class="hero-actions">
+          <a href="#novinky" class="btn btn-primary" id="primary-cta">Nejnovější aktuality</a>
+          <a href="#jak-to-funguje" class="btn btn-secondary" id="secondary-cta">Jak web upravovat</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hlavní výhody -->
+    <section class="section section-compact">
+      <div class="container">
+        <div class="highlights-grid" id="highlights-grid"></div>
+      </div>
+    </section>
+
+    <!-- Pravidelně aktualizované novinky / články -->
+    <section class="section" id="novinky">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Pravidelný obsah</p>
+            <h2>Novinky &amp; články</h2>
+          </div>
+          <div class="posts-controls">
+            <label class="search-box" aria-label="Hledat v novinkách">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                id="post-search"
+                placeholder="Hledat v příspěvcích..."
+                autocomplete="off"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="category-filters" role="tablist" aria-label="Filtrovat podle kategorie"></div>
+
+        <div class="posts-grid" id="posts-grid"></div>
+        <p class="empty-state" id="posts-empty" hidden>
+          Žádný příspěvek neodpovídá zadanému filtru.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projekty / Služby -->
+    <section class="section section-alt" id="projekty">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Možnosti využití</p>
+            <h2>Co všechno tu můžeš mít</h2>
+          </div>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Jak funguje publikování a aktualizace -->
+    <section class="section" id="jak-to-funguje">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">Jednoduchý workflow</p>
+          <h2 id="about-title">Proč tohle řešení funguje skvěle zdarma</h2>
+          <p id="about-text"></p>
+          <ol class="steps-list">
+            <li>
+              <strong>Nahraješ složku na GitHub</strong> (stačí jednou na začátku, klidně přes prohlížeč).
+            </li>
+            <li>
+              <strong>Propojíš s Cloudflare Pages nebo zapneš GitHub Pages</strong> — dostaneš veřejnou HTTPS adresu zdarma.
+            </li>
+            <li>
+              <strong>Aktualizuješ soubor <code>data/content.js</code></strong> a do 30 sekund je nová verze venku.
+            </li>
+          </ol>
+        </div>
+
+        <div class="code-preview" aria-label="Ukázka úpravy obsahu">
+          <div class="code-preview-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-filename">data/content.js</span>
+          </div>
+          <pre><code>{
+  id: "nova-zprava",
+  date: "2026-12-19",
+  category: "Novinky",
+  title: "Přidán nový příspěvek!",
+  summary: "Stačí upravit pár řádků...",
+  body: [
+    "První odstavec novinky.",
+    "Uloženo na GitHubu -&gt; hotovo."
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="section section-alt" id="kontakt">
+      <div class="container contact-card">
+        <div>
+          <p class="eyebrow">Spojení</p>
+          <h2>Ozvi se mi</h2>
+          <p class="contact-desc">
+            Tento blok si můžeš v <code>data/content.js</code> snadno změnit na svůj e-mail a sociální sítě.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:ahoj@tvujweb.cz" class="btn btn-primary" id="contact-email-btn">
+            ahoj@tvujweb.cz
+          </a>
+          <div class="social-links" id="social-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-note"></p>
+      <p class="footer-year">© <span id="current-year"></span> <span id="footer-brand">MůjWeb</span></p>
+    </div>
+  </footer>
+
+  <!-- Modální okno pro detail článku -->
+  <div class="modal-backdrop" id="post-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Zavřít článek">✕</button>
+      <div class="modal-meta">
+        <span class="tag" id="modal-category"></span>
+        <time id="modal-date"></time>
+      </div>
+      <h2 id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

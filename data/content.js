@@ -36,9 +36,9 @@ window.SITE_CONTENT = {
     },
     {
       icon: "🔐",
-      title: "Připravované přihlášení",
+      title: "Přihlášení přes Firebase",
       description:
-        "Chystáme bezpečné přihlášení přes Firebase (Google i e-mail), aby měl každý člen vlastní profil.",
+        "Bezpečné přihlášení přes Google nebo e-mail a heslo přímo v hlavičce webu.",
     },
     {
       icon: "⚡",
@@ -85,12 +85,12 @@ window.SITE_CONTENT = {
       link: "#novinky",
     },
     {
-      tag: "Připravujeme",
+      tag: "Aktivní",
       title: "Přihlášení a účty hráčů",
       description:
         "Firebase Authentication pro bezpečné přihlášení přes Google nebo e-mail a heslo.",
-      linkLabel: "Více o plánu",
-      link: "#jak-to-funguje",
+      linkLabel: "Otevřít účet",
+      link: "#clenska-sekce",
     },
     {
       tag: "Připravujeme",

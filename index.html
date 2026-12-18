@@ -27,11 +27,24 @@
       <nav class="nav-desktop" aria-label="Hlavní navigace">
         <a href="#novinky">Novinky</a>
         <a href="#projekty">Funkce</a>
+        <a href="#clenska-sekce">Účet</a>
         <a href="#jak-to-funguje">O webu</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="header-login-btn">
+          Přihlásit se
+        </button>
+        <div class="header-user-menu" id="header-user-menu" hidden>
+          <a href="#clenska-sekce" class="user-pill" id="header-user-link" title="Přejít do členské sekce">
+            <span class="user-avatar" id="header-user-avatar" aria-hidden="true">U</span>
+            <span id="header-user-name">Uživatel</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" id="header-logout-btn">
+            Odhlásit
+          </button>
+        </div>
         <button
           type="button"
           class="icon-btn"
@@ -57,6 +70,7 @@
     <nav class="nav-mobile" id="mobile-nav" hidden aria-label="Mobilní navigace">
       <a href="#novinky">Novinky</a>
       <a href="#projekty">Funkce</a>
+      <a href="#clenska-sekce">Účet</a>
       <a href="#jak-to-funguje">O webu</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -168,6 +182,51 @@
       </div>
     </section>
 
+    <!-- Členská sekce / účet -->
+    <section class="section" id="clenska-sekce">
+      <div class="container">
+        <div class="member-card" id="member-guest-card">
+          <div>
+            <p class="eyebrow">Členská sekce</p>
+            <h2>Přihlášení pro hráče</h2>
+            <p class="contact-desc">
+              Přihlas se přes Google účet nebo e-mailem a heslem. Přihlášený účet je připravený na propojení s databází tréninků a výsledků.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary" id="member-open-auth-btn">
+              Přihlásit se / Registrovat
+            </button>
+          </div>
+        </div>
+
+        <div class="member-card" id="member-auth-card" hidden>
+          <div class="member-card-body">
+            <p class="eyebrow">Přihlášený účet</p>
+            <h2 id="member-greeting">Vítej!</h2>
+            <p class="contact-desc">
+              Jsi úspěšně přihlášený přes Firebase Authentication. Dalším krokem můžeme napojit databázi Firestore pro ukládání tréninků, docházky nebo článků.
+            </p>
+            <div class="member-meta-grid">
+              <div class="member-meta-item">
+                <span class="member-meta-label">E-mail</span>
+                <strong id="member-email">—</strong>
+              </div>
+              <div class="member-meta-item">
+                <span class="member-meta-label">Způsob přihlášení</span>
+                <strong id="member-provider">—</strong>
+              </div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-secondary" id="member-logout-btn">
+              Odhlásit se
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Kontakt -->
     <section class="section section-alt" id="kontakt">
       <div class="container contact-card">
@@ -208,7 +267,65 @@
     </div>
   </div>
 
+  <!-- Modální okno pro přihlášení / registraci -->
+  <div class="modal-backdrop" id="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-dialog auth-dialog">
+      <button type="button" class="modal-close" id="auth-modal-close" aria-label="Zavřít přihlášení">✕</button>
+      <p class="eyebrow">Firebase účet</p>
+      <h2 id="auth-modal-title">Přihlášení</h2>
+
+      <div class="auth-tabs" role="tablist" aria-label="Volba přihlášení nebo registrace">
+        <button type="button" class="auth-tab is-active" id="auth-tab-login" role="tab" aria-selected="true">
+          Přihlášení
+        </button>
+        <button type="button" class="auth-tab" id="auth-tab-register" role="tab" aria-selected="false">
+          Registrace
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-secondary auth-google-btn" id="auth-google-btn">
+        <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        Pokračovat přes Google
+      </button>
+
+      <div class="auth-divider"><span>nebo e-mailem</span></div>
+
+      <form class="auth-form" id="auth-form" novalidate>
+        <div class="form-field" id="auth-name-group" hidden>
+          <label for="auth-name">Jméno nebo přezdívka</label>
+          <input type="text" id="auth-name" autocomplete="name" placeholder="Např. Ondřej" />
+        </div>
+        <div class="form-field">
+          <label for="auth-email">E-mail</label>
+          <input type="email" id="auth-email" required autocomplete="email" placeholder="tvuj@email.cz" />
+        </div>
+        <div class="form-field">
+          <label for="auth-password">Heslo</label>
+          <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="Minimálně 6 znaků" />
+        </div>
+
+        <p class="auth-feedback" id="auth-feedback" hidden role="alert"></p>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="auth-submit-btn">
+          Přihlásit se
+        </button>
+
+        <div class="auth-footer-row">
+          <button type="button" class="text-link-btn" id="auth-reset-btn">
+            Zapomenuté heslo?
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="data/content.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>

@@ -7,12 +7,12 @@ window.SITE_CONTENT = {
     heroSubtitle:
       "Oficiální stránka projektu Badmynton — novinky z kurtů, přehled tréninků a připravovaná členská sekce s přihlášením.",
     primaryCta: {
-      label: "Nejnovější aktuality",
-      href: "#novinky",
+      label: "Badminton & statistiky",
+      href: "#badminton",
     },
     secondaryCta: {
-      label: "Co chystáme dál",
-      href: "#jak-to-funguje",
+      label: "Nejnovější aktuality",
+      href: "#novinky",
     },
     aboutTitle: "Web připravený k dalšímu růstu",
     aboutText:
@@ -93,12 +93,12 @@ window.SITE_CONTENT = {
       link: "#clenska-sekce",
     },
     {
-      tag: "Připravujeme",
-      title: "Cloudová databáze",
+      tag: "Aktivní",
+      title: "Badminton & statistiky",
       description:
-        "Ukládání novinek, tréninků nebo výsledků přímo do databáze Firestore.",
-      linkLabel: "Kontakt",
-      link: "#kontakt",
+        "Evidence odehraných zápasů, docházky na kurt a automatický výpočet výher, setů i míčů v databázi Firestore.",
+      linkLabel: "Zobrazit zápasy",
+      link: "#badminton",
     },
   ],
 };

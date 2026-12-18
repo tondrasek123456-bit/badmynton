@@ -25,10 +25,10 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Hlavní navigace">
+        <a href="#badminton">Badminton</a>
         <a href="#novinky">Novinky</a>
         <a href="#projekty">Funkce</a>
         <a href="#clenska-sekce">Účet</a>
-        <a href="#jak-to-funguje">O webu</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
@@ -68,10 +68,10 @@
     </div>
 
     <nav class="nav-mobile" id="mobile-nav" hidden aria-label="Mobilní navigace">
+      <a href="#badminton">Badminton</a>
       <a href="#novinky">Novinky</a>
       <a href="#projekty">Funkce</a>
       <a href="#clenska-sekce">Účet</a>
-      <a href="#jak-to-funguje">O webu</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
@@ -96,6 +96,48 @@
     <section class="section section-compact">
       <div class="container">
         <div class="highlights-grid" id="highlights-grid"></div>
+      </div>
+    </section>
+
+    <!-- Badminton: Zápasy, docházka & statistiky -->
+    <section class="section section-alt" id="badminton">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Badminton log</p>
+            <h2>Zápasy &amp; statistiky</h2>
+          </div>
+          <div class="badminton-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="badminton-add-btn" hidden>
+              + Přidat zápas
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="badminton-auth-hint">
+              <span id="badminton-login-link">Přihlásit se pro úpravy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="badminton-banner" id="badminton-status-banner" hidden role="status"></div>
+
+        <div class="stats-grid" id="badminton-stats-grid"></div>
+
+        <div class="badminton-controls">
+          <div class="filter-bar" id="badminton-filters" role="tablist" aria-label="Filtrovat zápasy"></div>
+          <label class="search-box" aria-label="Hledat v zápasech">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="badminton-search"
+              placeholder="Hledat soupeře, halu..."
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div class="matches-list" id="badminton-matches-list"></div>
+        <p class="empty-state" id="badminton-empty" hidden>
+          Zatím tu nejsou žádné zapsané zápasy.
+        </p>
       </div>
     </section>
 
@@ -324,8 +366,86 @@
     </div>
   </div>
 
+  <!-- Modální okno pro přidání / úpravu badmintonového zápasu -->
+  <div class="modal-backdrop" id="match-modal" hidden role="dialog" aria-modal="true" aria-labelledby="match-modal-title">
+    <div class="modal-dialog auth-dialog">
+      <button type="button" class="modal-close" id="match-modal-close" aria-label="Zavřít formulář zápasu">✕</button>
+      <p class="eyebrow">Badminton</p>
+      <h2 id="match-modal-title">Přidat zápas</h2>
+
+      <form class="auth-form" id="match-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="match-date">Datum</label>
+            <input type="date" id="match-date" required />
+          </div>
+          <div class="form-field">
+            <label for="match-format">Typ hry</label>
+            <select id="match-format">
+              <option value="singles">Dvouhra</option>
+              <option value="doubles">Čtyřhra</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field" id="match-partner-group" hidden>
+          <label for="match-partner">Tvůj spoluhráč (čtyřhra)</label>
+          <input type="text" id="match-partner" placeholder="Např. Lukáš" />
+        </div>
+
+        <div class="form-field">
+          <label for="match-opponent">Soupeř / soupeři</label>
+          <input type="text" id="match-opponent" required placeholder="Např. Petr nebo Petr &amp; Jana" />
+        </div>
+
+        <div class="form-field">
+          <label>Skóre po setech (Já : Soupeř)</label>
+          <div class="sets-inputs">
+            <div class="set-row">
+              <span>1. set</span>
+              <input type="number" id="set1-me" min="0" max="99" inputmode="numeric" placeholder="21" required />
+              <span>:</span>
+              <input type="number" id="set1-opp" min="0" max="99" inputmode="numeric" placeholder="15" required />
+            </div>
+            <div class="set-row">
+              <span>2. set</span>
+              <input type="number" id="set2-me" min="0" max="99" inputmode="numeric" placeholder="21" />
+              <span>:</span>
+              <input type="number" id="set2-opp" min="0" max="99" inputmode="numeric" placeholder="18" />
+            </div>
+            <div class="set-row">
+              <span>3. set (volitelný)</span>
+              <input type="number" id="set3-me" min="0" max="99" inputmode="numeric" placeholder="—" />
+              <span>:</span>
+              <input type="number" id="set3-opp" min="0" max="99" inputmode="numeric" placeholder="—" />
+            </div>
+          </div>
+          <p class="match-live-preview" id="match-live-preview"></p>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="match-location">Hala / místo (volitelné)</label>
+            <input type="text" id="match-location" placeholder="Např. Hamr" />
+          </div>
+          <div class="form-field">
+            <label for="match-note">Poznámka (volitelná)</label>
+            <input type="text" id="match-note" placeholder="Např. Trénink / turnaj" />
+          </div>
+        </div>
+
+        <p class="auth-feedback is-error" id="match-feedback" hidden role="alert"></p>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="match-submit-btn">
+          Uložit zápas
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="data/content.js"></script>
   <script src="app.js"></script>
   <script type="module" src="auth.js"></script>
+  <script type="module" src="badminton.js"></script>
 </body>
 </html>

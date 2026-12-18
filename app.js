@@ -108,9 +108,11 @@
   /* Základní texty stránky */
   function renderSiteInfo() {
     const site = content.site || {};
-    document.title = site.brandName
-      ? site.brandName + " — Moderní statický web"
-      : document.title;
+    document.title =
+      site.pageTitle ||
+      (site.brandName
+        ? site.brandName + " — Badminton & osobní web"
+        : document.title);
 
     setText("brand-name", site.brandName);
     setText("footer-brand", site.brandName);
@@ -135,9 +137,14 @@
     }
 
     const emailBtn = document.getElementById("contact-email-btn");
-    if (emailBtn && site.contactEmail) {
-      emailBtn.textContent = site.contactEmail;
-      emailBtn.setAttribute("href", "mailto:" + site.contactEmail);
+    if (emailBtn) {
+      if (site.contactEmail) {
+        emailBtn.textContent = site.contactEmail;
+        emailBtn.setAttribute("href", "mailto:" + site.contactEmail);
+        emailBtn.removeAttribute("hidden");
+      } else {
+        emailBtn.setAttribute("hidden", "");
+      }
     }
 
     const socialContainer = document.getElementById("social-links");

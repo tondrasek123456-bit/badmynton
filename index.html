@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Moderní statický web připravený k publikování zdarma a snadným pravidelným aktualizacím."
+    content="Vítejte na stránce Ondřeje Tenory — badminton, novinky a připravovaná členská sekce."
   />
-  <title>MůjWeb — Moderní statický web</title>
+  <title>Vítejte na stránce Ondřeje Tenory — Badminton</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -21,13 +21,13 @@
     <div class="container header-inner">
       <a href="#top" class="brand" id="brand-link">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span id="brand-name">MůjWeb</span>
+        <span id="brand-name">Ondřej Tenora</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Hlavní navigace">
         <a href="#novinky">Novinky</a>
-        <a href="#projekty">Ukázky</a>
-        <a href="#jak-to-funguje">Jak to funguje</a>
+        <a href="#projekty">Funkce</a>
+        <a href="#jak-to-funguje">O webu</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
@@ -56,8 +56,8 @@
 
     <nav class="nav-mobile" id="mobile-nav" hidden aria-label="Mobilní navigace">
       <a href="#novinky">Novinky</a>
-      <a href="#projekty">Ukázky</a>
-      <a href="#jak-to-funguje">Jak to funguje</a>
+      <a href="#projekty">Funkce</a>
+      <a href="#jak-to-funguje">O webu</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
@@ -66,10 +66,10 @@
     <!-- Hero sekce -->
     <section class="hero">
       <div class="container hero-content">
-        <div class="status-pill" id="status-badge">Online · Připraveno k úpravám</div>
-        <h1 id="hero-title">Moderní web, který aktualizuješ za pár sekund.</h1>
+        <div class="status-pill" id="status-badge">Online · Badminton &amp; osobní web</div>
+        <h1 id="hero-title">Vítejte na stránce Ondřeje Tenory</h1>
         <p class="hero-subtitle" id="hero-subtitle">
-          Ukázkový statický web připravený k publikování zdarma.
+          Oficiální stránka projektu Badmynton — novinky z kurtů, přehled tréninků a připravovaná členská sekce.
         </p>
         <div class="hero-actions">
           <a href="#novinky" class="btn btn-primary" id="primary-cta">Nejnovější aktuality</a>
@@ -120,50 +120,48 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="eyebrow">Možnosti využití</p>
-            <h2>Co všechno tu můžeš mít</h2>
+            <p class="eyebrow">Funkce webu</p>
+            <h2>Přehled &amp; plánované funkce</h2>
           </div>
         </div>
         <div class="projects-grid" id="projects-grid"></div>
       </div>
     </section>
 
-    <!-- Jak funguje publikování a aktualizace -->
+    <!-- Jak funguje web a další kroky -->
     <section class="section" id="jak-to-funguje">
       <div class="container about-grid">
         <div class="about-copy">
-          <p class="eyebrow">Jednoduchý workflow</p>
-          <h2 id="about-title">Proč tohle řešení funguje skvěle zdarma</h2>
+          <p class="eyebrow">Plán rozvoje</p>
+          <h2 id="about-title">Web připravený k dalšímu růstu</h2>
           <p id="about-text"></p>
           <ol class="steps-list">
             <li>
-              <strong>Nahraješ složku na GitHub</strong> (stačí jednou na začátku, klidně přes prohlížeč).
+              <strong>Základní web už běží online</strong> přes GitHub Pages s automatickou aktualizací při každé změně.
             </li>
             <li>
-              <strong>Propojíš s Cloudflare Pages nebo zapneš GitHub Pages</strong> — dostaneš veřejnou HTTPS adresu zdarma.
+              <strong>Připojíme Firebase Authentication</strong> pro bezpečné přihlášení uživatelů.
             </li>
             <li>
-              <strong>Aktualizuješ soubor <code>data/content.js</code></strong> a do 30 sekund je nová verze venku.
+              <strong>Doplníme databázi Firestore</strong> pro ukládání novinek, docházky nebo výsledků.
             </li>
           </ol>
         </div>
 
-        <div class="code-preview" aria-label="Ukázka úpravy obsahu">
+        <div class="code-preview" aria-label="Stav projektu">
           <div class="code-preview-header">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
             <span class="dot green"></span>
-            <span class="code-filename">data/content.js</span>
+            <span class="code-filename">badmynton · roadmap</span>
           </div>
           <pre><code>{
-  id: "nova-zprava",
-  date: "2026-12-19",
-  category: "Novinky",
-  title: "Přidán nový příspěvek!",
-  summary: "Stačí upravit pár řádků...",
-  body: [
-    "První odstavec novinky.",
-    "Uloženo na GitHubu -&gt; hotovo."
+  majitel: "Ondřej Tenora",
+  hosting: "GitHub Pages (auto-deploy)",
+  stav: "Online",
+  dalsiKrok: [
+    "Firebase přihlášení",
+    "Databáze Firestore"
   ]
 }</code></pre>
         </div>
@@ -175,14 +173,14 @@
       <div class="container contact-card">
         <div>
           <p class="eyebrow">Spojení</p>
-          <h2>Ozvi se mi</h2>
-          <p class="contact-desc">
-            Tento blok si můžeš v <code>data/content.js</code> snadno změnit na svůj e-mail a sociální sítě.
+          <h2>Kontakt &amp; projekt</h2>
+          <p class="contact-desc" id="contact-desc">
+            Zdrojový kód a aktualizace tohoto webu najdeš v repozitáři na GitHubu.
           </p>
         </div>
         <div class="contact-actions">
-          <a href="mailto:ahoj@tvujweb.cz" class="btn btn-primary" id="contact-email-btn">
-            ahoj@tvujweb.cz
+          <a href="mailto:ahoj@tvujweb.cz" class="btn btn-primary" id="contact-email-btn" hidden>
+            Kontakt
           </a>
           <div class="social-links" id="social-links"></div>
         </div>
@@ -193,7 +191,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p id="footer-note"></p>
-      <p class="footer-year">© <span id="current-year"></span> <span id="footer-brand">MůjWeb</span></p>
+      <p class="footer-year">© <span id="current-year"></span> <span id="footer-brand">Ondřej Tenora</span></p>
     </div>
   </footer>
 
